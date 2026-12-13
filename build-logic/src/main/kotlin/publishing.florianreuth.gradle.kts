@@ -59,7 +59,6 @@ if (sonatypeToken != null && sonatypePassword != null) {
         tasks.withType<PublishToMavenRepository>().matching {
             it.name.endsWith("ToOssrhRepository")
         }.configureEach {
-            // Locals only: referencing script properties from doLast would capture the script for the configuration cache
             val closeUrl = "https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/${project.group}"
             val encodedAuth = Base64.getEncoder().encodeToString("$sonatypeToken:$sonatypePassword".toByteArray())
             doLast("closeOssrhRepository") {
